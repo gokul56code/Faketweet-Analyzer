@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Real-Time Fake Tweet Analyzer Tool</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <i class="fab fa-twitter"></i>
+                <h1>Fake Tweet Analyzer</h1>
+            </div>
+            <p class="tagline">Detect misinformation with AI-powered analysis</p>
+        </div>
+    </header>
+
+    <main class="main">
+        <div class="container">
+            <div class="analyzer-section">
+                <div class="input-section">
+                    <h2><i class="fas fa-search"></i> Analyze Tweet</h2>
+                    <div class="input-container">
+                        <textarea 
+                            id="tweetInput" 
+                            placeholder="Paste your tweet text here for analysis..."
+                            maxlength="280"
+                            rows="4"
+                        ></textarea>
+                        <div class="input-footer">
+                            <span class="char-count">
+                                <span id="charCount">0</span>/25000
+                            </span>
+                            <button id="analyzeBtn" class="analyze-btn">
+                                <i class="fas fa-brain"></i>
+                                Analyze Tweet
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="loading-section" id="loadingSection" style="display: none;">
+                    <div class="loading-spinner">
+                        <i class="fas fa-spinner fa-spin"></i>
+                        <p>Analyzing tweet with AI...</p>
+                    </div>
+                </div>
+
+                <div class="results-section" id="resultsSection" style="display: none;">
+                    <h2><i class="fas fa-chart-line"></i> Analysis Results</h2>
+                    
+                    <div class="results-grid">
+                        <div class="result-card credibility-card">
+                            <div class="card-header">
+                                <i class="fas fa-shield-alt"></i>
+                                <h3>Credibility Score</h3>
+                            </div>
+                            <div class="score-display">
+                                <div class="score-circle">
+                                    <span id="credibilityScore">0%</span>
+                                </div>
+                                <div class="score-label" id="credibilityLabel">
+                                    Analyzing...
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="result-card sentiment-card">
+                            <div class="card-header">
+                                <i class="fas fa-heart"></i>
+                                <h3>Sentiment Analysis</h3>
+                            </div>
+                            <div class="sentiment-display">
+                                <div class="sentiment-emoji" id="sentimentEmoji">😐</div>
+                                <div class="sentiment-label" id="sentimentLabel">Neutral</div>
+                                <div class="sentiment-confidence">
+                                    Confidence: <span id="sentimentConfidence">0%</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="analysis-details">
+                        <div class="detail-card">
+                            <h3><i class="fas fa-exclamation-triangle"></i> Suspicious Words</h3>
+                            <div class="highlighted-text" id="highlightedText">
+                                <!-- Tweet text with highlighted suspicious words -->
+                            </div>
+                            <div class="suspicious-words-list" id="suspiciousWordsList">
+                                <!-- List of suspicious words -->
+                            </div>
+                        </div>
+
+                        <div class="detail-card">
+                            <h3><i class="fas fa-info-circle"></i> Analysis Summary</h3>
+                            <div class="analysis-summary" id="analysisSummary">
+                                <!-- Analysis explanation -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="action-buttons">
+                        <button id="newAnalysisBtn" class="secondary-btn">
+                            <i class="fas fa-plus"></i>
+                            Analyze Another Tweet
+                        </button>
+                        <button id="shareResultsBtn" class="primary-btn">
+                            <i class="fas fa-share"></i>
+                            Share Results
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="features-section">
+                <h2>How It Works</h2>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <i class="fas fa-robot"></i>
+                        <h3>AI-Powered Analysis</h3>
+                        <p>Advanced NLP and machine learning models analyze tweet content for credibility indicators</p>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-clock"></i>
+                        <h3>Real-Time Processing</h3>
+                        <p>Instant analysis with results delivered in seconds for quick decision making</p>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-eye"></i>
+                        <h3>Word Highlighting</h3>
+                        <p>Identifies and highlights suspicious words and phrases that may indicate misinformation</p>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-chart-bar"></i>
+                        <h3>Detailed Scoring</h3>
+                        <p>Comprehensive credibility scores with sentiment analysis and confidence metrics</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Fake Tweet Analyzer Tool. Promoting safer social media experiences.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
